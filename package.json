@@ -1,0 +1,88 @@
+{
+    "name": "sonarqube-goto-extension",
+    "displayName": "SonarQube Go To Line",
+    "description": "Adds 'Go to file and line' action to SonarQube issues",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "sonarqube.goToFileAndLine",
+                "title": "Go to File and Line",
+                "icon": "$(go-to-file)"
+            },
+            {
+                "command": "sonarqube.goToFileAndLineFromProblems",
+                "title": "SonarQube: Go to Location",
+                "icon": "$(target)"
+            },
+            {
+                "command": "sonarqube.manualGoToFileAndLine",
+                "title": "SonarQube: Navigate to File and Line",
+                "icon": "$(search-fuzzy)"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "sonarqube.goToFileAndLine",
+                    "when": "false"
+                },
+                {
+                    "command": "sonarqube.goToFileAndLineFromProblems",
+                    "when": "false"
+                },
+                {
+                    "command": "sonarqube.manualGoToFileAndLine",
+                    "when": "true"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "sonarqube.goToFileAndLineFromProblems",
+                    "when": "view == workbench.panel.markers.view",
+                    "group": "navigation@1"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "sonarqube.manualGoToFileAndLine",
+                    "when": "editorTextFocus",
+                    "group": "navigation@1"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "sonarqube.manualGoToFileAndLine",
+                "key": "ctrl+shift+g",
+                "mac": "cmd+shift+g",
+                "when": "editorTextFocus"
+            }
+        ]
+    },
+    "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "publish": "npm run vscode:prepublish && vsce package"
+    },
+    "repository": {
+    "type": "git",
+    "url": "https://github.com/Spiegelberg/vscode-sonarqube-gotoline-extension"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.60.0",
+        "@types/node": "16.x",
+        "typescript": "^4.9.4"
+    }
+}
